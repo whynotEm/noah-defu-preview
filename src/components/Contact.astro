@@ -1,8 +1,9 @@
 ---
-import { clinic, mapsUrl } from '../data/site';
+import { clinic, mapEmbedUrl, mapsUrl } from '../data/site';
+import type { Language } from '../data/paths';
 import type { Content } from '../i18n/types';
-interface Props { content: Content }
-const { content } = Astro.props;
+interface Props { content: Content; language: Language }
+const { content, language } = Astro.props;
 const mailto = `mailto:${clinic.email}?subject=${encodeURIComponent(content.contact.emailSubject)}`;
 ---
 <section id="contact" class="section contact-section" aria-labelledby="contact-title">
@@ -20,14 +21,24 @@ const mailto = `mailto:${clinic.email}?subject=${encodeURIComponent(content.cont
         {clinic.instagram && <div><span>{content.contact.instagram}</span><a href={clinic.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a></div>}
       </div>
     </div>
-    <div class="location-panel">
-      <h3>{content.contact.address}</h3>
-      <address>
-        <strong lang="pl">{clinic.fullName}</strong>
-        {clinic.address.street}<br />
-        {clinic.address.postalCity}, {clinic.address.country}
-      </address>
-      <a class="text-link" href={mapsUrl} target="_blank" rel="noopener noreferrer">{content.contact.map}<span aria-hidden="true">↗</span></a>
+    <div class="location-panel" id="location">
+      <div class="location-details">
+        <h3>{content.contact.address}</h3>
+        <address>
+          <strong lang="pl">{clinic.fullName}</strong>
+          {clinic.address.street}<br />
+          {clinic.address.postalCity}, {clinic.address.country}
+        </address>
+        <a class="text-link" href={mapsUrl} target="_blank" rel="noopener noreferrer">{content.contact.map}<span aria-hidden="true">↗</span></a>
+      </div>
+      <iframe
+        class="location-map"
+        title={`${content.contact.address} · ${clinic.fullName} · Google Maps`}
+        src={mapEmbedUrl(language)}
+        loading="lazy"
+        referrerpolicy="no-referrer"
+        allowfullscreen
+      ></iframe>
     </div>
   </div>
 </section>

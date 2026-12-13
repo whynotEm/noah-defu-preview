@@ -1,3 +1,5 @@
+import type { Language } from './paths';
+
 const brand = 'Noah Defu';
 const polishName = 'Gabinet Medycyny Chińskiej';
 
@@ -42,6 +44,10 @@ export const images = {
   about: 'about-clinic.webp',
 } as const;
 
-export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+const mapQuery = encodeURIComponent(
   [clinic.fullName, clinic.address.street, clinic.address.postalCity, clinic.address.country].join(', ')
-)}`;
+);
+
+export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+export const mapEmbedUrl = (language: Language) =>
+  `https://www.google.com/maps?q=${mapQuery}&hl=${language === 'zh' ? 'zh-CN' : language}&z=16&output=embed`;
