@@ -5,3 +5,7 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Keep local source packs out of the public preview repository.
+/素材/
+/NOAH_DEFU_*.zip

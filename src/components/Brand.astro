@@ -1,0 +1,10 @@
+---
+import { asset, pathFor, type Language } from '../data/paths';
+import { clinic, images } from '../data/site';
+interface Props { language: Language }
+const { language } = Astro.props;
+---
+<a class="brand" href={pathFor(language)} lang="pl" aria-label={clinic.fullName}>
+  <img class="brand-mark" src={asset(images.logo)} width="52" height="52" alt="" />
+  <span class="brand-copy"><strong>{clinic.brand}</strong><small>{clinic.polishName}</small></span>
+</a>

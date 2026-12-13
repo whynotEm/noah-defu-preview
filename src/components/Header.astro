@@ -1,5 +1,5 @@
 ---
-import { clinic } from '../data/site';
+import Brand from './Brand.astro';
 import { consultationPathFor, pathFor, languages, type Language } from '../data/paths';
 import type { Content } from '../i18n/types';
 interface Props { language: Language; content: Content; page?: 'home' | 'consultations' }
@@ -14,10 +14,7 @@ const nav = [
 ---
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href={pathFor(language)} aria-label={`${clinic.brand} — ${clinic.polishName}`}>
-      <span class="brand-mark" aria-hidden="true"><span></span></span>
-      <span class="brand-copy"><strong>{clinic.brand}</strong><small>{clinic.polishName}</small></span>
-    </a>
+    <Brand language={language} />
     <nav class="primary-nav" aria-label={language === 'pl' ? 'Nawigacja główna' : language === 'en' ? 'Main navigation' : '主导航'}>
       {nav.map((item) => <a href={sectionHref(item.id)}>{item.label}</a>)}
     </nav>

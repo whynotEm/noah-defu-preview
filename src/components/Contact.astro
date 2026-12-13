@@ -1,6 +1,5 @@
 ---
-import { clinic, images, mapsUrl } from '../data/site';
-import { asset } from '../data/paths';
+import { clinic, mapsUrl } from '../data/site';
 import type { Content } from '../i18n/types';
 interface Props { content: Content }
 const { content } = Astro.props;
@@ -22,8 +21,13 @@ const mailto = `mailto:${clinic.email}?subject=${encodeURIComponent(content.cont
       </div>
     </div>
     <div class="location-panel">
-      <div class="location-top"><span class="location-kicker">NOAH DEFU · WARSZAWA</span><h3>{content.contact.address}</h3><address>{clinic.address.street}<br />{clinic.address.postalCity}<br />{clinic.address.country}</address><a class="text-link" href={mapsUrl} target="_blank" rel="noopener noreferrer">{content.contact.map}<span aria-hidden="true">↗</span></a></div>
-      <figure class="entrance-placeholder"><img src={asset(images.entrancePlaceholder)} alt={content.contact.entranceAlt} width="760" height="360" loading="lazy" /><figcaption>{content.contact.entranceNote}</figcaption></figure>
+      <h3>{content.contact.address}</h3>
+      <address>
+        <strong lang="pl">{clinic.fullName}</strong>
+        {clinic.address.street}<br />
+        {clinic.address.postalCity}, {clinic.address.country}
+      </address>
+      <a class="text-link" href={mapsUrl} target="_blank" rel="noopener noreferrer">{content.contact.map}<span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </section>

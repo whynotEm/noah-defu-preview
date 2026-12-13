@@ -35,9 +35,9 @@ npm run preview
 | 三张证书的标题、颁发机构、年份与图片 | `src/data/site.ts` 的 `certificates` |
 | 图片文件名 | `src/data/site.ts` 的 `images` |
 | 颜色、版式、响应式规则 | `src/styles/global.css` |
-| 页首与页脚文字品牌标记 | `src/components/Header.astro`、`Footer.astro`；图标样式在 `global.css` |
+| 页首、页脚的 Logo 及诊所名称 | `src/components/Brand.astro` |
 
-图片均放在 `public/images/`。把真实诊所照片放入此目录，再更改 `images.hero`、`images.about`、`images.entrancePlaceholder` 的文件名。更换医师正式照片时，设置 `doctor.image` 文件名，并填入真实、已确认的资料。证书图片和数据在 `certificates` 数组中一一对应。替换概念图片后，请同步修改三语言的图片说明，避免把真实照片误标为概念图，或把概念图误标为实景。Logo 目前是 CSS 文字标记；取得正式 Logo 后可在 Header 与 Footer 的 `.brand-mark` 位置替换。`public/favicon.svg` 也应更新。
+公开图片放在 `public/images/`。Logo 和三张服务区宣传图位于 `public/images/noah-defu/`。收到诊所实景图后再替换 `images.hero` 和 `images.about`，同步更新三种语言的图片说明和页脚。
 
 Instagram 地址未提供，`clinic.instagram` 当前为 `null`，因此页面不显示可点击入口。提供真实 URL 后设置该字段即可。电话目前使用本地 `tel:224284056`；确认国际拨号格式后更新 `clinic.phoneHref`。
 
@@ -59,7 +59,7 @@ GitHub Pages 仓库子路径部署时，还需设置 `BASE_PATH=/repository-name
 
 ## 上线前诊所需补充或确认
 
-- 正式 Logo、诊所接待区与诊疗室照片、入口照片。
+- 诊所接待区与诊疗室照片、入口照片。
 - 专业人员正式照片、姓名、身份、经历和专业方向；核对对外使用的头衔。
 - 真实证书原件、名称、颁发机构及年份。
 - Instagram 真实 URL，以及电话国际拨号前缀。

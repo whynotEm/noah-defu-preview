@@ -1,5 +1,5 @@
 ---
-import { clinic, images } from '../data/site';
+import { clinic, images, mapsUrl } from '../data/site';
 import { asset } from '../data/paths';
 import type { Content } from '../i18n/types';
 interface Props { content: Content }
@@ -25,7 +25,7 @@ const { content } = Astro.props;
   </div>
   <div class="container hero-info-wrap">
     <div class="hero-info">
-      <div><span class="info-icon" aria-hidden="true">⌖</span><span><small>{content.hero.cityLabel}</small><strong>Warszawa, Poland</strong></span></div>
+      <div><span class="info-icon" aria-hidden="true">⌖</span><span><small>{content.hero.cityLabel}</small><a class="hero-location" href={mapsUrl} target="_blank" rel="noopener noreferrer" lang="pl">{clinic.address.street}, Warszawa</a></span></div>
       <div><span class="info-icon" aria-hidden="true">↗</span><span><small>{content.hero.phoneLabel}</small><a href={clinic.phoneHref}>{clinic.phoneDisplay}</a></span></div>
       <div><span class="info-icon" aria-hidden="true">✉</span><span><small>{content.hero.emailLabel}</small><a href={`mailto:${clinic.email}`}>{clinic.email}</a></span></div>
     </div>

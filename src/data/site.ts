@@ -1,6 +1,10 @@
+const brand = 'Noah Defu';
+const polishName = 'Gabinet Medycyny Chińskiej';
+
 export const clinic = {
-  brand: 'NOAH DEFU',
-  polishName: 'Gabinet Chińskiej Medycyny',
+  brand,
+  polishName,
+  fullName: `${brand} ${polishName}`,
   chineseName: '诺亚中医馆',
   address: {
     street: 'Aleje Jerozolimskie 25',
@@ -30,11 +34,19 @@ export const certificates = [
   { id: '03', title: null, issuer: null, year: null, image: 'certificate-placeholder-3.svg' },
 ] as const;
 
+export const serviceImages = {
+  acupuncture: 'noah-defu/services/acupuncture_social_cropped.jpg',
+  massage: 'noah-defu/services/tuina_massage_social_cropped.jpg',
+  cupping: 'noah-defu/services/cupping_social_cropped.jpg',
+} as const;
+
 export const images = {
+  logo: 'noah-defu/logo/noah_defu_logo.png',
   hero: 'hero-clinic.webp',
   about: 'about-clinic.webp',
   doctorPlaceholder: 'doctor-placeholder.svg',
-  entrancePlaceholder: 'clinic-entrance-placeholder.svg',
 } as const;
 
-export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${clinic.address.street}, ${clinic.address.postalCity}, ${clinic.address.country}`)}`;
+export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  [clinic.fullName, clinic.address.street, clinic.address.postalCity, clinic.address.country].join(', ')
+)}`;
