@@ -1,8 +1,8 @@
 # NOAH DEFU — 三语言诊所网站
 
-这是华沙 NOAH DEFU 诺亚中医馆的静态官网 V1.1，提供波兰语、英语和简体中文页面。项目使用 Astro、TypeScript 和原生 CSS，无数据库或运行时后端。首屏和诊疗室图片是**概念示意图**，并非诊所实景；医师及证书为明确占位。
+这是华沙 Noah Defu Gabinet Medycyny Chińskiej（诺亚中医馆）的三语静态官网，使用 Astro、TypeScript 和原生 CSS。首屏和诊疗室沿用已标注的概念图，服务卡使用诊所提供的宣传配图。医师区使用指定的 `doctor_portrait_authorized.png`。该文件与 v1.3 素材包内的 AI 辅助肖像 PNG 内容相同，三语页面均标明图片性质。
 
-预览：[桌面截图](docs/preview-desktop.png) · [600px 中文截图](docs/preview-mobile.png)。概念图生成提示词见 [图片说明](docs/image-prompts.md)。
+早期版式参考：[桌面截图](docs/preview-desktop.png) · [600px 中文截图](docs/preview-mobile.png)。概念图生成提示词见 [图片说明](docs/image-prompts.md)。
 
 ## 本地运行
 
@@ -31,13 +31,15 @@ npm run preview
 | 草本产品提示、咨询入口和详情页文案 | 上述三语言文件的 `herbal`、`consultations` 字段 |
 | 咨询分类顺序及待审核具体疾病/症状列表 | `src/data/consultations.ts`；当前列表为空，审核前不发布具体条目 |
 | 品牌、地址、邮箱、电话、社交链接 | `src/data/site.ts` 的 `clinic` |
-| 医师姓名、身份、经历、专业方向与照片 | `src/data/site.ts` 的 `doctor` |
-| 三张证书的标题、颁发机构、年份与图片 | `src/data/site.ts` 的 `certificates` |
-| 图片文件名 | `src/data/site.ts` 的 `images` |
+| 医师姓名、身份、简介和照片 | 三语言文件中的 `doctor` 和 `src/data/site.ts` 的 `doctor.image` |
+| 培训与学习经历及译件 | `src/data/site.ts` 的 `certificates` 和各语言的 `certificates` 摘要 |
+| Logo、环境图和服务配图 | `src/data/site.ts` 的 `images` 和 `serviceImages` |
 | 颜色、版式、响应式规则 | `src/styles/global.css` |
 | 页首、页脚的 Logo 及诊所名称 | `src/components/Brand.astro` |
 
-公开图片放在 `public/images/`。Logo 和三张服务区宣传图位于 `public/images/noah-defu/`。收到诊所实景图后再替换 `images.hero` 和 `images.about`，同步更新三种语言的图片说明和页脚。
+公开图片放在 `public/images/`。Logo 和三张服务图位于 `public/images/noah-defu/`。收到诊所实景图后可替换 `images.hero` 和 `images.about`，同步更新三种语言的图片说明和页脚。医师肖像位于 `public/images/noah-defu/doctor/`。更换图片时同步更新图片尺寸和三语图注。
+
+证书区只使用 v1.3 素材包中 `website/certificates/` 下两张已做隐私遮挡的波兰语译件。职业培训证明隐藏个人身份证件号，学习经历证明隐藏出生日期并保留学校编号。缩略图、放大弹窗和完整尺寸链接共用同一张展示图。原始证件、素材压缩包及其他备选图均不进入公开目录。
 
 Instagram 地址未提供，`clinic.instagram` 当前为 `null`，因此页面不显示可点击入口。提供真实 URL 后设置该字段即可。电话目前使用本地 `tel:224284056`；确认国际拨号格式后更新 `clinic.phoneHref`。
 
@@ -60,12 +62,12 @@ GitHub Pages 仓库子路径部署时，还需设置 `BASE_PATH=/repository-name
 ## 上线前诊所需补充或确认
 
 - 诊所接待区与诊疗室照片、入口照片。
-- 专业人员正式照片、姓名、身份、经历和专业方向；核对对外使用的头衔。
-- 真实证书原件、名称、颁发机构及年份。
+- 核对正式照片和对外使用的身份与简介。
+- 核对培训与学习经历的三语摘要以及译件图片的公开范围。
 - Instagram 真实 URL，以及电话国际拨号前缀。
 - 正式域名、法律主体信息、隐私政策及其他适用法律文本。
 - 三语言文案的诊所最终审核，尤其是服务说明与医疗相关表述。
 
 ## 当前验证范围
 
-项目支持静态构建、三语言页面与锚点导航；证书占位图可在原生对话框中放大，支持关闭、Escape 和焦点返回。图片在运行时不依赖第三方服务。最终上线仍需使用真实资料进行内容审核和域名配置。
+项目支持静态构建、三语言页面与锚点导航；用户可在原生对话框中放大译件，支持关闭、Escape 和焦点返回。图片在运行时不依赖第三方服务。最终上线仍需使用真实资料进行内容审核和域名配置。

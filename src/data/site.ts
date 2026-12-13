@@ -21,17 +21,13 @@ export const clinic = {
 } as const;
 
 export const doctor = {
-  name: null as string | null,
-  identity: null as string | null,
-  experience: null as string | null,
-  specialty: null as string | null,
-  image: null as string | null,
-};
+  image: 'noah-defu/doctor/doctor_portrait_authorized.png',
+} as const;
 
+// Only the two redacted translations from the v1.3 pack are public.
 export const certificates = [
-  { id: '01', title: null, issuer: null, year: null, image: 'certificate-placeholder-1.svg' },
-  { id: '02', title: null, issuer: null, year: null, image: 'certificate-placeholder-2.svg' },
-  { id: '03', title: null, issuer: null, year: null, image: 'certificate-placeholder-3.svg' },
+  { id: 'training', file: '01_professional_training_translation_privacy_safe.jpg', width: 1480, height: 1000 },
+  { id: 'education', file: '02_education_translation_privacy_safe.jpg', width: 1000, height: 1390 },
 ] as const;
 
 export const serviceImages = {
@@ -44,7 +40,6 @@ export const images = {
   logo: 'noah-defu/logo/noah_defu_logo.png',
   hero: 'hero-clinic.webp',
   about: 'about-clinic.webp',
-  doctorPlaceholder: 'doctor-placeholder.svg',
 } as const;
 
 export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(

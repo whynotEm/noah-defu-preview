@@ -1,4 +1,4 @@
-import type { serviceImages } from '../data/site';
+import type { certificates, serviceImages } from '../data/site';
 import type { ConsultationTopicId } from '../data/consultations';
 
 export type Content = {
@@ -16,8 +16,10 @@ export type Content = {
     ctaTitle: string; ctaDescription: string; ctaLink: string;
     categories: Record<ConsultationTopicId, { title: string; description: string }>;
   };
-  doctor: { eyebrow: string; title: string; intro: string; nameLabel: string; identityLabel: string; experienceLabel: string; specialtyLabel: string; pending: string; pendingConfirm: string; photoAlt: string; photoNote: string; cta: string };
-  certificates: { eyebrow: string; title: string; intro: string; placeholderTitle: string; issuer: string; year: string; view: string; close: string; dialogTitle: string; imageAlt: string };
+  doctor: { eyebrow: string; name: string; role: string; intro: string; documents: string; photoAlt: string; photoNote: string; cta: string };
+  certificates: {
+    eyebrow: string; title: string; intro: string; view: string; close: string; dialogTitle: string; original: string;
+  } & Record<(typeof certificates)[number]['id'], { title: string; description: string }>;
   contact: { eyebrow: string; title: string; intro: string; email: string; phone: string; facebook: string; instagram: string; emailCta: string; emailSubject: string; address: string; map: string; method: string };
   footer: { tagline: string; explore: string; contact: string; rights: string; conceptDisclaimer: string };
 };

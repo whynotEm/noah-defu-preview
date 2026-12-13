@@ -1,39 +1,62 @@
 ---
-import { certificates } from '../data/site';
 import { asset } from '../data/paths';
+import { certificates } from '../data/site';
 import type { Content } from '../i18n/types';
 interface Props { content: Content }
 const { content } = Astro.props;
+const copy = content.certificates;
+
+const documents = certificates.map(({ id, file, width, height }) => ({
+  ...copy[id], width, height, src: asset(`noah-defu/certificates/${file}`),
+}));
 ---
 <section id="certificates" class="section certificates-section" aria-labelledby="certificates-title">
   <div class="container">
-    <div class="section-heading certificates-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span>{content.certificates.eyebrow}</p><h2 id="certificates-title">{content.certificates.title}</h2></div><p>{content.certificates.intro}</p></div>
+    <div class="section-heading certificates-heading">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span>{copy.eyebrow}</p>
+        <h2 id="certificates-title">{copy.title}</h2>
+      </div>
+      <p>{copy.intro}</p>
+    </div>
     <div class="certificate-grid">
-      {certificates.map((item) => <article class="certificate-card">
-        <button class="certificate-preview" type="button" data-certificate-open data-src={asset(item.image)} data-alt={`${content.certificates.imageAlt} ${item.id}`} aria-label={`${content.certificates.view} ${item.id}`}>
-          <img src={asset(item.image)} alt="" width="600" height="440" loading="lazy" />
+      {documents.map((item, index) => <article class="certificate-card">
+        <button class="certificate-preview" type="button" data-certificate-open aria-haspopup="dialog" aria-controls="certificate-dialog" aria-label={`${copy.view} ${item.title}`}>
+          <img src={item.src} alt={item.title} width={item.width} height={item.height} loading="lazy" />
           <span class="preview-icon" aria-hidden="true">↗</span>
         </button>
-        <div class="certificate-copy"><span class="certificate-index">{item.id} / 03</span><h3>{item.title || content.certificates.placeholderTitle}</h3><p>{item.issuer || content.certificates.issuer}<br />{item.year || content.certificates.year}</p></div>
+        <div class="certificate-copy">
+          <span class="certificate-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+        </div>
       </article>)}
     </div>
   </div>
-  <dialog class="certificate-dialog" data-certificate-dialog aria-label={content.certificates.dialogTitle}>
-    <div class="dialog-bar"><span>{content.certificates.dialogTitle}</span><button type="button" data-certificate-close aria-label={content.certificates.close}>×</button></div>
-    <img data-certificate-image src={asset(certificates[0].image)} alt={content.certificates.imageAlt} width="900" height="660" />
+  <dialog id="certificate-dialog" class="certificate-dialog" data-certificate-dialog aria-label={copy.dialogTitle}>
+    <div class="dialog-bar"><span data-certificate-title>{copy.dialogTitle}</span><button type="button" data-certificate-close aria-label={copy.close}>×</button></div>
+    <a data-certificate-full target="_blank" rel="noopener noreferrer" aria-label={copy.original}>
+      <img data-certificate-image alt="" />
+      <span>{copy.original} ↗</span>
+    </a>
   </dialog>
 </section>
 <script>
   const dialog = document.querySelector<HTMLDialogElement>('[data-certificate-dialog]');
   const dialogImage = dialog?.querySelector<HTMLImageElement>('[data-certificate-image]');
+  const fullSize = dialog?.querySelector<HTMLAnchorElement>('[data-certificate-full]');
+  const title = dialog?.querySelector<HTMLElement>('[data-certificate-title]');
   const closeButton = dialog?.querySelector<HTMLButtonElement>('[data-certificate-close]');
   let opener: HTMLButtonElement | null = null;
   document.querySelectorAll<HTMLButtonElement>('[data-certificate-open]').forEach((button) => {
     button.addEventListener('click', () => {
-      if (!dialog || !dialogImage) return;
+      const thumbnail = button.querySelector('img');
+      if (!dialog || !dialogImage || !thumbnail || !fullSize) return;
       opener = button;
-      dialogImage.src = button.dataset.src || '';
-      dialogImage.alt = button.dataset.alt || '';
+      dialogImage.src = thumbnail.src;
+      fullSize.href = thumbnail.src;
+      dialogImage.alt = thumbnail.alt;
+      if (title) title.textContent = thumbnail.alt;
       dialog.showModal();
       closeButton?.focus();
     });
