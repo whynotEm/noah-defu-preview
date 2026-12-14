@@ -9,7 +9,6 @@ const { content } = Astro.props;
   <div class="container split-grid doctor-grid">
     <figure class="doctor-visual">
       <img src={asset(doctor.image)} alt={content.doctor.photoAlt} width="1122" height="1402" loading="lazy" decoding="async" />
-      <figcaption>{content.doctor.photoNote}</figcaption>
     </figure>
     <div class="section-copy doctor-copy">
       <p class="eyebrow"><span class="eyebrow-line"></span>{content.doctor.eyebrow}</p>

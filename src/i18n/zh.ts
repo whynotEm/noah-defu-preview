@@ -29,7 +29,7 @@ export const zh: Content = {
   doctor: {
     eyebrow: '我们的专业人员', name: '陈海福', role: '中医专业人员',
     intro: '陈海福曾学习中西医结合课程，2020 年完成中医理疗进阶培训。',
-    documents: '查看资质与证书', cta: '咨询到访', photoAlt: '陈海福肖像', photoNote: 'AI 辅助肖像',
+    documents: '查看资质与证书', cta: '咨询到访', photoAlt: '陈海福肖像',
   },
   certificates: {
     eyebrow: '培训与学习经历', title: '资质与证书',

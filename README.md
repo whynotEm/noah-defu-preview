@@ -1,6 +1,6 @@
 # NOAH DEFU — 三语言诊所网站
 
-这是华沙 Noah Defu Gabinet Medycyny Chińskiej（诺亚中医馆）的三语静态官网，使用 Astro、TypeScript 和原生 CSS。首屏和诊疗室沿用已标注的概念图，服务卡使用诊所提供的宣传配图。医师区使用指定的 `doctor_portrait_authorized.png`。该文件与 v1.3 素材包内的 AI 辅助肖像 PNG 内容相同，三语页面均标明图片性质。
+这是华沙 Noah Defu Gabinet Medycyny Chińskiej（诺亚中医馆）的三语静态官网，使用 Astro、TypeScript 和原生 CSS。首屏和诊疗室沿用已标注的概念图，服务卡使用诊所提供的宣传配图。医师区使用指定的 `doctor_portrait_authorized.png`。该文件与 v1.3 素材包内的 AI 辅助肖像 PNG 内容相同。
 
 早期版式参考：[桌面截图](docs/preview-desktop.png) · [600px 中文截图](docs/preview-mobile.png)。概念图生成提示词见 [图片说明](docs/image-prompts.md)。
 
@@ -37,7 +37,7 @@ npm run preview
 | 颜色、版式、响应式规则 | `src/styles/global.css` |
 | 页首、页脚的 Logo 及诊所名称 | `src/components/Brand.astro` |
 
-公开图片放在 `public/images/`。Logo 和三张服务图位于 `public/images/noah-defu/`。收到诊所实景图后可替换 `images.hero` 和 `images.about`，同步更新三种语言的图片说明和页脚。医师肖像位于 `public/images/noah-defu/doctor/`。更换图片时同步更新图片尺寸和三语图注。
+公开图片放在 `public/images/`。Logo 和三张服务图位于 `public/images/noah-defu/`。收到诊所实景图后可替换 `images.hero` 和 `images.about`，同步更新三种语言的图片说明和页脚。医师肖像位于 `public/images/noah-defu/doctor/`。更换图片时同步更新图片尺寸和三语替代文本。
 
 证书区只使用 v1.3 素材包中 `website/certificates/` 下两张已做隐私遮挡的波兰语译件。职业培训证明隐藏个人身份证件号，学习经历证明隐藏出生日期并保留学校编号。缩略图、放大弹窗和完整尺寸链接共用同一张展示图。原始证件、素材压缩包及其他备选图均不进入公开目录。
 

@@ -29,7 +29,7 @@ export const en: Content = {
   doctor: {
     eyebrow: 'OUR PRACTITIONER', name: 'Haifu Chen', role: 'Traditional Chinese medicine practitioner',
     intro: 'Haifu Chen studied the integration of traditional Chinese and Western medicine. In 2020, he completed advanced training in traditional Chinese physiotherapy.',
-    documents: 'View qualifications and certificates', cta: 'Ask about a visit', photoAlt: 'Portrait of Haifu Chen', photoNote: 'AI-assisted portrait',
+    documents: 'View qualifications and certificates', cta: 'Ask about a visit', photoAlt: 'Portrait of Haifu Chen',
   },
   certificates: {
     eyebrow: 'EDUCATION AND TRAINING', title: 'Qualifications and certificates',

@@ -29,7 +29,7 @@ export const pl: Content = {
   doctor: {
     eyebrow: 'NASZ SPECJALISTA', name: 'Haifu Chen', role: 'Praktyk tradycyjnej medycyny chińskiej',
     intro: 'Haifu Chen kształcił się w zakresie łączenia tradycyjnej medycyny chińskiej z medycyną zachodnią. W 2020 roku ukończył zaawansowane szkolenie z fizjoterapii w tradycyjnej medycynie chińskiej.',
-    documents: 'Zobacz dokumenty', cta: 'Zapytaj o wizytę', photoAlt: 'Portret Haifu Chena', photoNote: 'Portret wykonany z pomocą AI',
+    documents: 'Zobacz dokumenty', cta: 'Zapytaj o wizytę', photoAlt: 'Portret Haifu Chena',
   },
   certificates: {
     eyebrow: 'WYKSZTAŁCENIE I SZKOLENIA', title: 'Kwalifikacje i certyfikaty',
